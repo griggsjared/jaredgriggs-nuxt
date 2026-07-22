@@ -32,7 +32,7 @@ useHead({
 
 <template>
   <NuxtLayout>
-    <div class="flex flex-col items-center justify-center h-screen gap-6 p-6 pb-10">
+    <div class="flex flex-col items-center justify-center min-h-dvh gap-6 p-6 pb-10">
       <div class="flex flex-col items-center justify-center gap-3">
         <Portrait :name="subject.name" />
         <Title :name="subject.name" :title="subject.title" />
