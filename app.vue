@@ -2,6 +2,7 @@
 import Portrait from '~/components/Portrait.vue'
 import Title from '~/components/Title.vue'
 import SocialIcons from '~/components/SocialIcons.vue'
+import PaletteBar from '~/components/PaletteBar.vue'
 
 type Subject = {
   name: string;
@@ -12,7 +13,7 @@ type Subject = {
 
 const subject: Subject = {
   name: "Jared Griggs",
-  title: "Full Stack Software Developer",
+  title: "Full-Stack Software Engineer",
   linkedin: "https://www.linkedin.com/in/jared-griggs-8aa84023",
   github: "https://github.com/griggsjared",
 };
@@ -31,10 +32,11 @@ useHead({
 
 <template>
   <NuxtLayout>
-    <div class="flex flex-col items-center justify-center h-screen gap-6 p-6">
-      <div class="flex flex-col items-center justify-center gap-2">
+    <div class="flex flex-col items-center justify-center h-screen gap-6 p-6 pb-10">
+      <div class="flex flex-col items-center justify-center gap-3">
         <Portrait :name="subject.name" />
         <Title :name="subject.name" :title="subject.title" />
+        <PaletteBar />
         <SocialIcons :name="subject.name" :linkedin="subject.linkedin" :github="subject.github" />
       </div>
     </div>

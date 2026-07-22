@@ -6,7 +6,8 @@ defineProps<{
 </script>
 
 <template>
-  <h1 class="font-bold text-5xl">{{name}}</h1>
-  <h2 v-if="title" class="font-semibold text-2xl">{{title}}</h2>
+  <div class="flex flex-col items-center gap-1">
+    <h1 class="font-bold text-4xl sm:text-5xl text-green tracking-wide">{{ name }}</h1>
+    <h2 v-if="title" class="text-xl sm:text-2xl text-blue tracking-widest">{{ title }}</h2>
+  </div>
 </template>
-

@@ -13,9 +13,7 @@ export default defineNuxtConfig({
   },
   googleFonts: {
     families: {
-      Figtree: {
-        wght: '300..900'
-      }
+      'Ubuntu Mono': ['400', '700']
     }
   },
   app: {

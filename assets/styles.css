@@ -1,35 +1,48 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-sans: "Figtree", sans-serif;
+  --font-sans: "Ubuntu Mono", ui-monospace, monospace;
+  --font-mono: "Ubuntu Mono", ui-monospace, monospace;
 
-  --color-white: #ffffff; 
-  --color-black: #000000;
+  --color-bg: #1a1a1a;
+  --color-fg: #fcfcfa;
 
-  --color-gray: #333333;
-  --color-gray-light: #f4f4f4;
-  --color-gray-dark: #1a1a1a;
+  --color-red: #d9726c;
+  --color-orange: #e6975c;
+  --color-yellow: #d9b85c;
+  --color-green: #7acc5c;
+  --color-blue: #4a8cbd;
+  --color-magenta: #9d6ac4;
 
-  --color-green: #7e9142;
+  --color-surface: #171717;
+  --color-panel: #101010;
+  --color-dimmed1: #c1c1bf;
+  --color-dimmed2: #949492;
+  --color-dimmed3: #727271;
+  --color-dimmed4: #5c5c5b;
+  --color-dimmed5: #404040;
+  --color-line: #252525;
 
-  --color-background: var(--color-gray-light);
-  --color-foreground: var(--color-gray-dark);
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-fg);
 
-  --bg-dots: url("data:image/svg+xml;charset=utf-8,%3Csvg width='30' height='30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.227 0c.687 0 1.227.54 1.227 1.227s-.54 1.227-1.227 1.227S0 1.914 0 1.227.54 0 1.227 0z' fill='rgba(0,0,0,.15)'/%3E%3C/svg%3E");
+  --scanlines: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='4'%3E%3Crect width='100%25' height='1' fill='%23fcfcfa' opacity='0.06'/%3E%3C/svg%3E");
 }
 
 @layer base {
-  .dark {
-    --color-background: var(--color-gray);
-    --color-foreground: var(--color-gray-light);
-    --bg-dots: url("data:image/svg+xml;charset=utf-8,%3Csvg width='30' height='30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.227 0c.687 0 1.227.54 1.227 1.227s-.54 1.227-1.227 1.227S0 1.914 0 1.227.54 0 1.227 0z' fill='rgba(255,255,255,.05)'/%3E%3C/svg%3E");
+  html, body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
   }
 }
 
-@utility bg-dots {
-  background-image: var(--bg-dots);
-  background-size: 40px 40px;
+@utility scanlines {
+  background-image: var(--scanlines);
+  background-size: 100% 4px;
   background-position: center center;
+  pointer-events: none;
+}
+
+@utility text-glow-yellow {
+  text-shadow: 0 0 6px color-mix(in srgb, var(--color-yellow) 45%, transparent);
 }
